@@ -41,6 +41,7 @@
     "db:migrate": "turbo -F @better-t-app/db db:migrate",
     "db:local": "turbo -F @better-t-app/db db:local",
     "db:seed": "turbo -F @better-t-app/db db:seed",
+    "test": "turbo -F @better-t-app/api test",
     "check": "biome check --write ."
   },
   "dependencies": {

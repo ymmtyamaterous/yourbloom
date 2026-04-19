@@ -16,6 +16,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PlantsPlantIdRouteImport } from './routes/plants.$plantId'
 import { Route as DashboardFavoritesRouteImport } from './routes/dashboard/favorites'
 
 const SignupRoute = SignupRouteImport.update({
@@ -53,6 +54,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlantsPlantIdRoute = PlantsPlantIdRouteImport.update({
+  id: '/$plantId',
+  path: '/$plantId',
+  getParentRoute: () => PlantsRoute,
+} as any)
 const DashboardFavoritesRoute = DashboardFavoritesRouteImport.update({
   id: '/favorites',
   path: '/favorites',
@@ -64,20 +70,22 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
-  '/plants': typeof PlantsRoute
+  '/plants': typeof PlantsRouteWithChildren
   '/quiz': typeof QuizRoute
   '/signup': typeof SignupRoute
   '/dashboard/favorites': typeof DashboardFavoritesRoute
+  '/plants/$plantId': typeof PlantsPlantIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
-  '/plants': typeof PlantsRoute
+  '/plants': typeof PlantsRouteWithChildren
   '/quiz': typeof QuizRoute
   '/signup': typeof SignupRoute
   '/dashboard/favorites': typeof DashboardFavoritesRoute
+  '/plants/$plantId': typeof PlantsPlantIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +93,11 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
-  '/plants': typeof PlantsRoute
+  '/plants': typeof PlantsRouteWithChildren
   '/quiz': typeof QuizRoute
   '/signup': typeof SignupRoute
   '/dashboard/favorites': typeof DashboardFavoritesRoute
+  '/plants/$plantId': typeof PlantsPlantIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/signup'
     | '/dashboard/favorites'
+    | '/plants/$plantId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/signup'
     | '/dashboard/favorites'
+    | '/plants/$plantId'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/signup'
     | '/dashboard/favorites'
+    | '/plants/$plantId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,7 +140,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
-  PlantsRoute: typeof PlantsRoute
+  PlantsRoute: typeof PlantsRouteWithChildren
   QuizRoute: typeof QuizRoute
   SignupRoute: typeof SignupRoute
 }
@@ -184,6 +196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plants/$plantId': {
+      id: '/plants/$plantId'
+      path: '/$plantId'
+      fullPath: '/plants/$plantId'
+      preLoaderRoute: typeof PlantsPlantIdRouteImport
+      parentRoute: typeof PlantsRoute
+    }
     '/dashboard/favorites': {
       id: '/dashboard/favorites'
       path: '/favorites'
@@ -206,12 +225,23 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
   DashboardRouteChildren,
 )
 
+interface PlantsRouteChildren {
+  PlantsPlantIdRoute: typeof PlantsPlantIdRoute
+}
+
+const PlantsRouteChildren: PlantsRouteChildren = {
+  PlantsPlantIdRoute: PlantsPlantIdRoute,
+}
+
+const PlantsRouteWithChildren =
+  PlantsRoute._addFileChildren(PlantsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
-  PlantsRoute: PlantsRoute,
+  PlantsRoute: PlantsRouteWithChildren,
   QuizRoute: QuizRoute,
   SignupRoute: SignupRoute,
 }
