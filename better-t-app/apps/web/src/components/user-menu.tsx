@@ -24,36 +24,50 @@ export default function UserMenu() {
   if (!session) {
     return (
       <Link to="/login">
-        <Button variant="outline">Sign In</Button>
+        <Button
+          variant="outline"
+          className="rounded-xl border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+        >
+          サインイン
+        </Button>
       </Link>
     );
   }
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
+      <DropdownMenuTrigger render={<Button variant="outline" className="rounded-xl border-primary/30 text-primary" />}>
         {session.user.name}
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="bg-card">
+      <DropdownMenuContent className="bg-card rounded-xl shadow-lg border-border/30">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuLabel className="font-serif text-foreground">{session.user.name}</DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>{session.user.email}</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => navigate({ to: "/dashboard" })}>
+            ダッシュボード
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => navigate({ to: "/dashboard/favorites" })}>
+            お気に入り
+          </DropdownMenuItem>
+          {(session.user as { role?: string }).role === "admin" && (
+            <DropdownMenuItem onClick={() => navigate({ to: "/admin" })}>
+              管理画面
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuSeparator />
           <DropdownMenuItem
             variant="destructive"
             onClick={() => {
               authClient.signOut({
                 fetchOptions: {
                   onSuccess: () => {
-                    navigate({
-                      to: "/",
-                    });
+                    navigate({ to: "/" });
                   },
                 },
               });
             }}
           >
-            Sign Out
+            サインアウト
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

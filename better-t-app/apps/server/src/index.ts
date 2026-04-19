@@ -1,6 +1,7 @@
 import { createContext } from "@better-t-app/api/context";
 import { appRouter } from "@better-t-app/api/routers/index";
 import { auth } from "@better-t-app/auth";
+import { seed } from "@better-t-app/db/seed";
 import { env } from "@better-t-app/env/server";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { OpenAPIReferencePlugin } from "@orpc/openapi/plugins";
@@ -10,6 +11,8 @@ import { ZodToJsonSchemaConverter } from "@orpc/zod/zod4";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
+import { serveStatic } from "hono/bun";
+import path from "node:path";
 
 const app = new Hono();
 
@@ -74,5 +77,25 @@ app.use("/*", async (c, next) => {
 app.get("/", (c) => {
   return c.text("OK");
 });
+
+// 静的ファイル配信（本番ビルド時）
+const staticDir = path.resolve(import.meta.dir, "../public");
+app.use(
+  "/*",
+  serveStatic({ root: staticDir }),
+);
+app.get("*", serveStatic({ path: path.join(staticDir, "index.html") }));
+
+// 起動時: マイグレーション & シード
+async function bootstrap() {
+  try {
+    await seed();
+    console.log("✅ Bootstrap complete");
+  } catch (e) {
+    console.error("Bootstrap error:", e);
+  }
+}
+
+bootstrap();
 
 export default app;

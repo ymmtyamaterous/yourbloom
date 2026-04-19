@@ -26,6 +26,16 @@ export function createAuth() {
         httpOnly: true,
       },
     },
+    user: {
+      additionalFields: {
+        role: {
+          type: "string",
+          required: false,
+          defaultValue: "user",
+          input: false,
+        },
+      },
+    },
     plugins: [],
   });
 }

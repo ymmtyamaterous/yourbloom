@@ -24,11 +24,11 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
   head: () => ({
     meta: [
       {
-        title: "better-t-app",
+        title: "君の花図鑑 Your Bloom",
       },
       {
         name: "description",
-        content: "better-t-app is a web application",
+        content: "植物と花言葉を美しく学べる植物図鑑。クイズ形式で楽しく知識を深めましょう。",
       },
     ],
     links: [
@@ -49,13 +49,15 @@ function RootComponent() {
       <HeadContent />
       <ThemeProvider
         attribute="class"
-        defaultTheme="dark"
+        defaultTheme="light"
         disableTransitionOnChange
-        storageKey="vite-ui-theme"
+        storageKey="your-bloom-theme"
       >
-        <div className="grid grid-rows-[auto_1fr] h-svh">
+        <div className="flex flex-col min-h-svh">
           <Header />
-          <Outlet />
+          <main className="flex-1">
+            <Outlet />
+          </main>
         </div>
         <Toaster richColors />
       </ThemeProvider>
